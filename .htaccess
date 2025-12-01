@@ -1,0 +1,17 @@
+# KTP Scanner .htaccess
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect uploads folder
+<FilesMatch "\.(jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# PHP settings
+php_value upload_max_filesize 5M
+php_value post_max_size 5M
+php_value memory_limit 512M
+php_value max_execution_time 180
